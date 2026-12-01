@@ -242,7 +242,7 @@ const DATA = {
   ],
   presidi: [
     { name: "Presidio Barberino",   addr: "Via 1° Maggio, 26",
-      nums: [{ n: "055 6939486", l: "Fisso" }, { n: "055 6939487", l: "Fisso" }, { n: "329 6507724", l: "Cell." }] },
+      nums: [{ n: "055 6939490", l: "Fisso" }, { n: "329 6507724", l: "Cell." }] },
     { name: "Presidio di Borgo",    addr: "Viale della Resistenza, angolo Via Gobetti, 17/19",
       nums: [{ n: "055 8451531", l: "Fisso" }, { n: "329 6507721", l: "Cell." }] },
     { name: "Presidio di Dicomano", addr: "Piazza della Repubblica, 1",
@@ -252,13 +252,13 @@ const DATA = {
     { name: "Presidio di Marradi",  addr: "Via D. Campana, 12/A",
       nums: [{ n: "055 6939423", l: "Fisso" }, { n: "329 6507722", l: "Cell." }] },
     { name: "Presidio di Palazzuolo", addr: "Via dell'Abete, 2",
-      nums: [{ n: "055 6930895", l: "Fisso" }, { n: "329 6507660", l: "Cell." }] },
+      nums: [{ n: "055 6930897", l: "Fisso" }, { n: "055 6930898", l: "Fisso" }, { n: "055 6930895", l: "Fisso" }, { n: "329 6507660", l: "Cell." }] },
     { name: "Presidio di Scarperia", addr: "Via Lippi, 3/A",
       nums: [{ n: "055 6939171", l: "Fisso" }, { n: "055 6939172", l: "Fisso" }, { n: "329 6507720", l: "Cell." }] },
     { name: "Presidio di San Piero", addr: "Via dei Giardini, 6",
-      nums: [{ n: "055 6930445", l: "Fisso" } /* cellulare 320 7982557: da verificare, rimesso quando confermato */] },
+      nums: [{ n: "055 6930445", l: "Fisso" }, { n: "320 7982557", l: "Cell." }] },
     { name: "Presidio di Vicchio",  addr: "Largo Don E. Corsinovi, 1",
-      nums: [{ n: "055 6939500", l: "Fisso" } /* cellulare 320 1315116: da verificare, rimesso quando confermato */] },
+      nums: [{ n: "055 6939498", l: "Fisso" }, { n: "320 4315116", l: "Cell." }] },
     { name: "Presidio di Londa",    addr: "Via Falcone, 9",
       nums: [{ n: "055 8351556", l: "Fisso" }] },
     { name: "Presidio San Godenzo", addr: "Piazza del Municipio, 1",
@@ -441,7 +441,7 @@ document.getElementById("clear").addEventListener("click", () => { qEl.value = "
 })();
 
 /* ---------- versione e credits ---------- */
-const APP_VERSION = "1.6";
+const APP_VERSION = "1.7";
 const APP_DATE = "18 novembre 2026";
 document.getElementById("credits").innerHTML =
   `<div><strong>Numeri Emergenza Mugello</strong> · versione ${esc(APP_VERSION)} · ${esc(APP_DATE)}</div>` +
