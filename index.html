@@ -201,7 +201,6 @@
 const DATA = {
   emergenza: [
     { name: "Sala Operatoria",        nums: [{ n: "334 1175640", l: "Cell." }] },
-    { name: "Sala Parto",             nums: [] },
     { name: "Chirurgia",              nums: [{ n: "334 1177075", l: "Cell." }] },
     { name: "Cardiologia",            nums: [{ n: "338 2029347", l: "Cell." }] },
     { name: "Area Materno-Infantile", nums: [{ n: "338 2029510", l: "Cell." }] },
@@ -441,7 +440,7 @@ document.getElementById("clear").addEventListener("click", () => { qEl.value = "
 })();
 
 /* ---------- versione e credits ---------- */
-const APP_VERSION = "1.7";
+const APP_VERSION = "1.8";
 const APP_DATE = "18 novembre 2026";
 document.getElementById("credits").innerHTML =
   `<div><strong>Numeri Emergenza Mugello</strong> · versione ${esc(APP_VERSION)} · ${esc(APP_DATE)}</div>` +
