@@ -20,7 +20,10 @@
     --bg: #eef3f7;
     --card: #ffffff;
     --text: #1f2933;
-    --muted: #6b7c8c;
+    --muted: #52606d;
+    --star-off: #7b8a99;
+    --press: rgba(11, 79, 124, .12);
+    --focus: #0b4f7c;
     --line: #d9e2ec;
     --call: #1a7f37;
     --call-text: #ffffff;
@@ -33,20 +36,25 @@
       --card: #172733;
       --text: #e6edf3;
       --muted: #9fb0c0;
+      --star-off: #7590a6;
+      --press: rgba(142, 197, 238, .18);
+      --focus: #8ec5ee;
       --line: #27394a;
-      --call: #2ea043;
+      --call: #238636;
       --warn: #fbbf24;
       --warn-bg: #3b2f0b;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
+  html { font-size: 100%; }
+  @supports (font: -apple-system-body) { html { font: -apple-system-body; } } /* segue la dimensione testo di iPhone */
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.35;
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 
   /* intestazione con ricerca */
@@ -55,10 +63,10 @@
     background: var(--brand); color: #fff;
     padding: calc(10px + env(safe-area-inset-top)) 14px 12px;
   }
-  header h1 { font-size: 17px; margin: 0 0 8px; font-weight: 700; }
+  header h1 { font-size: 1.0625rem; margin: 0 0 8px; font-weight: 700; }
   .search { position: relative; }
   .search input {
-    width: 100%; font-size: 16px; /* 16px evita lo zoom automatico su iPhone */
+    width: 100%; font-size: max(16px, 1rem); /* almeno 16px: evita lo zoom automatico su iPhone */
     padding: 11px 38px 11px 14px; border: 0; border-radius: 12px;
     background: #fff; color: #1f2933; outline: none;
     -webkit-appearance: none; appearance: none;
@@ -66,16 +74,16 @@
   .search button {
     position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
     width: 36px; height: 36px; border: 0; background: transparent;
-    font-size: 20px; color: #6b7c8c; display: none;
+    font-size: 1.25rem; color: #6b7c8c; display: none;
   }
   .search.has-text button { display: block; }
 
   main { padding: 12px 12px 0; max-width: 720px; margin: 0 auto; }
-  .section-title { font-size: 19px; margin: 6px 2px 2px; color: var(--brand); }
+  .section-title { font-size: 1.1875rem; margin: 6px 2px 2px; color: var(--brand); }
   @media (prefers-color-scheme: dark) { .section-title { color: #8ec5ee; } }
-  .section-note { font-size: 13px; color: var(--muted); margin: 0 2px 10px; }
+  .section-note { font-size: 0.8125rem; color: var(--muted); margin: 0 2px 10px; }
   .group-title {
-    font-size: 13px; text-transform: uppercase; letter-spacing: .04em;
+    font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .04em;
     color: var(--muted); margin: 18px 2px 6px; font-weight: 700;
   }
   ul { list-style: none; margin: 0; padding: 0; }
@@ -87,12 +95,12 @@
   }
   .top { display: flex; align-items: flex-start; gap: 8px; }
   .info { flex: 1; min-width: 0; }
-  .name { font-size: 17px; font-weight: 700; }
-  .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .name { font-size: 1.0625rem; font-weight: 700; }
+  .sub { font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
   .star {
-    flex: none; width: 40px; height: 40px; margin: -6px -6px 0 0;
+    flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0;
     border: 0; background: transparent; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; color: var(--line);
+    display: flex; align-items: center; justify-content: center; color: var(--star-off);
   }
   .star svg { width: 26px; height: 26px; fill: currentColor; }
   .star[aria-pressed="true"] { color: #f5b301; }
@@ -103,17 +111,17 @@
     display: flex; align-items: center; gap: 10px;
     min-height: 52px; padding: 8px 14px;
     background: var(--call); color: var(--call-text);
-    border-radius: 12px; text-decoration: none; font-size: 18px; font-weight: 700;
+    border-radius: 12px; text-decoration: none; font-size: 1.125rem; font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
   a.call:active { filter: brightness(.9); transform: scale(.99); }
   a.call svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
-  a.call .lbl { font-size: 11px; font-weight: 600; opacity: .85; text-transform: uppercase; display: block; line-height: 1; margin-bottom: 2px; }
+  a.call .lbl { font-size: 0.6875rem; font-weight: 600; opacity: .95; text-transform: uppercase; display: block; line-height: 1; margin-bottom: 2px; }
   a.call .tag {
-    margin-left: auto; font-size: 11px; font-weight: 700; padding: 3px 7px;
+    margin-left: auto; font-size: 0.6875rem; font-weight: 700; padding: 3px 7px;
     border-radius: 8px; background: var(--warn-bg); color: var(--warn);
   }
-  .nonum { margin-top: 8px; font-size: 14px; color: var(--muted); font-style: italic; }
+  .nonum { margin-top: 8px; font-size: 0.875rem; color: var(--muted); font-style: italic; }
 
   /* interni analogici */
   a.row.ext {
@@ -121,10 +129,10 @@
     color: inherit; text-decoration: none; min-height: 60px;
   }
   a.row.ext:active { filter: brightness(.95); }
-  .extn { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--brand); min-width: 72px; }
+  .extn { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--brand); min-width: 72px; }
   @media (prefers-color-scheme: dark) { .extn { color: #8ec5ee; } }
   .extinfo { flex: 1; min-width: 0; }
-  .extinfo .name { display: block; font-size: 16px; font-weight: 600; }
+  .extinfo .name { display: block; font-size: 1rem; font-weight: 600; }
   .extinfo .sub { display: block; font-variant-numeric: tabular-nums; }
   .extcall {
     flex: none; width: 44px; height: 44px; border-radius: 50%;
@@ -144,31 +152,40 @@
   }
   nav button {
     border: 0; background: transparent; color: var(--muted);
-    padding: 8px 2px 8px; font-size: 11px; font-weight: 600; font-family: inherit;
+    padding: 8px 2px 8px; font-size: 0.6875rem; font-weight: 600; font-family: inherit;
     display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 58px;
   }
-  nav button .ic { font-size: 22px; line-height: 1.1; }
+  nav button .ic { font-size: 1.375rem; line-height: 1.1; }
   nav button[aria-selected="true"] { color: var(--brand); }
   @media (prefers-color-scheme: dark) { nav button[aria-selected="true"] { color: #8ec5ee; } }
 
   /* avviso installazione */
   #install {
     display: none; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px;
-    background: var(--card); border: 1px solid var(--line); font-size: 14px;
+    background: var(--card); border: 1px solid var(--line); font-size: 0.875rem;
     align-items: center; gap: 10px;
   }
   #install.show { display: flex; }
   #install span { flex: 1; }
   #install button {
-    border: 0; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700;
+    border: 0; border-radius: 10px; padding: 8px 12px; font-size: 0.875rem; font-weight: 700;
     background: var(--brand); color: #fff; font-family: inherit;
   }
-  #install button.ghost { background: transparent; color: var(--muted); font-size: 18px; padding: 4px 8px; }
+  #install button.ghost { background: transparent; color: var(--muted); font-size: 1.125rem; padding: 4px 8px; }
+
+
+  /* feedback immediato al tocco (nessuna animazione) */
+  nav button:active, .star:active { background: var(--press); }
+  .search button:active { color: #1f2933; }
+  #install button:active { filter: brightness(.9); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .search input:focus-visible { outline: 0; box-shadow: 0 0 0 3px #f5b301; }
+  a.call:focus-visible { outline-color: #f5b301; }
 
   /* credits */
   footer#credits {
     margin: 22px 0 8px; padding: 14px 8px 4px; border-top: 1px solid var(--line);
-    text-align: center; font-size: 12px; line-height: 1.5; color: var(--muted);
+    text-align: center; font-size: 0.75rem; line-height: 1.5; color: var(--muted);
   }
   footer#credits strong { color: var(--text); }
 </style>
@@ -200,71 +217,71 @@
    ================================================================ */
 const DATA = {
   emergenza: [
-    { name: "Sala Operatoria",        nums: [{ n: "334 1175640", l: "Cell." }] },
-    { name: "Chirurgia",              nums: [{ n: "334 1177075", l: "Cell." }] },
-    { name: "Cardiologia",            nums: [{ n: "338 2029347", l: "Cell." }] },
-    { name: "Area Materno-Infantile", nums: [{ n: "338 2029510", l: "Cell." }] },
-    { name: "Medicina A",             nums: [{ n: "334 1177819", l: "Cell." }] },
-    { name: "Medicina B",             nums: [{ n: "338 2029715", l: "Cell." }] },
-    { name: "Dialisi",                nums: [{ n: "338 2029129", l: "Cell." }] },
-    { name: "DHO/Day Service",        nums: [{ n: "338 2029030", l: "Cell." }] },
-    { name: "Pronto Soccorso",        nums: [{ n: "334 1177058", l: "Cell." }] },
-    { name: "RTI",                    nums: [{ n: "331 2354297", l: "Cell." }] },
-    { name: "Radiologia",             nums: [{ n: "338 2028487", l: "Cell." }] },
-    { name: "SPDC/Endoscopia",        nums: [{ n: "338 2030038", l: "Cell." }] },
-    { name: "Ambulatori/Centro Sangue", nums: [{ n: "331 2354661", l: "Cell." }] },
-    { name: "Portineria",             nums: [{ n: "366 6358353", l: "Cell." }] },
-    { name: "Visual Hospital",        nums: [{ n: "334 1175842", l: "Cell." }] },
-    { name: "House Keeper",           nums: [{ n: "335 317435",  l: "Cell." }] },
-    { name: "Guardia Giurata 2",      nums: [{ n: "334 6329368", l: "Cell." }] },
-    { name: "Ospedale di Comunità",  nums: [{ n: "338 4960747", l: "Cell." }] }
+    { id: "e0", name: "Sala Operatoria",        nums: [{ n: "334 1175640", l: "Cell." }] },
+    { id: "e1", name: "Chirurgia",              nums: [{ n: "334 1177075", l: "Cell." }] },
+    { id: "e2", name: "Cardiologia",            nums: [{ n: "338 2029347", l: "Cell." }] },
+    { id: "e3", name: "Area Materno-Infantile", nums: [{ n: "338 2029510", l: "Cell." }] },
+    { id: "e4", name: "Medicina A",             nums: [{ n: "334 1177819", l: "Cell." }] },
+    { id: "e5", name: "Medicina B",             nums: [{ n: "338 2029715", l: "Cell." }] },
+    { id: "e6", name: "Dialisi",                nums: [{ n: "338 2029129", l: "Cell." }] },
+    { id: "e7", name: "DHO/Day Service",        nums: [{ n: "338 2029030", l: "Cell." }] },
+    { id: "e8", name: "Pronto Soccorso",        nums: [{ n: "334 1177058", l: "Cell." }] },
+    { id: "e9", name: "RTI",                    nums: [{ n: "331 2354297", l: "Cell." }] },
+    { id: "e10", name: "Radiologia",             nums: [{ n: "338 2028487", l: "Cell." }] },
+    { id: "e11", name: "SPDC/Endoscopia",        nums: [{ n: "338 2030038", l: "Cell." }] },
+    { id: "e12", name: "Ambulatori/Centro Sangue", nums: [{ n: "331 2354661", l: "Cell." }] },
+    { id: "e13", name: "Portineria",             nums: [{ n: "366 6358353", l: "Cell." }] },
+    { id: "e14", name: "Visual Hospital",        nums: [{ n: "334 1175842", l: "Cell." }] },
+    { id: "e15", name: "House Keeper",           nums: [{ n: "335 317435",  l: "Cell." }] },
+    { id: "e16", name: "Guardia Giurata 2",      nums: [{ n: "334 6329368", l: "Cell." }] },
+    { id: "e17", name: "Ospedale di Comunità",  nums: [{ n: "338 4960747", l: "Cell." }] }
   ],
   interni: [
-    { ext: "51200", name: "Sala Parto" },
-    { ext: "51208", name: "Mono Emat. Trasf." },
-    { ext: "51230", name: "Chirurgia Sez. A" },
-    { ext: "51237", name: "Medicina B" },
-    { ext: "51240", name: "Day Service" },
-    { ext: "51244", name: "Segr. Oncologica" },
-    { ext: "51250", name: "Medicina A" },
-    { ext: "51259", name: "Inferm. Psichiatrica" },
-    { ext: "51264", name: "Portineria" },
-    { ext: "51280", name: "Accogl. Cardiologica" },
-    { ext: "51281", name: "Bancone Farmacia" },
-    { ext: "51297", name: "Resp. Lab. Analisi" },
-    { ext: "51305", name: "Pronto Soccorso" },
-    { ext: "51307", name: "Fax Rianim." },
-    { ext: "51313", name: "Antincendio" },
-    { ext: "51327", name: "Sala Operatoria" },
-    { ext: "51331", name: "Covid DEA" },
-    { ext: "51341", name: "Emergenza 2222" },
-    { ext: "51350", name: "Triage Pron. Soccor." },
-    { ext: "51389", name: "Amb. Preosp. 1" }
+    { id: "i0", ext: "51200", name: "Sala Parto" },
+    { id: "i1", ext: "51208", name: "Mono Emat. Trasf." },
+    { id: "i2", ext: "51230", name: "Chirurgia Sez. A" },
+    { id: "i3", ext: "51237", name: "Medicina B" },
+    { id: "i4", ext: "51240", name: "Day Service" },
+    { id: "i5", ext: "51244", name: "Segr. Oncologica" },
+    { id: "i6", ext: "51250", name: "Medicina A" },
+    { id: "i7", ext: "51259", name: "Inferm. Psichiatrica" },
+    { id: "i8", ext: "51264", name: "Portineria" },
+    { id: "i9", ext: "51280", name: "Accogl. Cardiologica" },
+    { id: "i10", ext: "51281", name: "Bancone Farmacia" },
+    { id: "i11", ext: "51297", name: "Resp. Lab. Analisi" },
+    { id: "i12", ext: "51305", name: "Pronto Soccorso" },
+    { id: "i13", ext: "51307", name: "Fax Rianim." },
+    { id: "i14", ext: "51313", name: "Antincendio" },
+    { id: "i15", ext: "51327", name: "Sala Operatoria" },
+    { id: "i16", ext: "51331", name: "Covid DEA" },
+    { id: "i17", ext: "51341", name: "Emergenza 2222" },
+    { id: "i18", ext: "51350", name: "Triage Pron. Soccor." },
+    { id: "i19", ext: "51389", name: "Amb. Preosp. 1" }
   ],
   presidi: [
-    { name: "Presidio Barberino",   addr: "Via 1° Maggio, 26",
+    { id: "p0", name: "Presidio Barberino",   addr: "Via 1° Maggio, 26",
       nums: [{ n: "055 6939490", l: "Fisso" }, { n: "329 6507724", l: "Cell." }] },
-    { name: "Presidio di Borgo",    addr: "Viale della Resistenza, angolo Via Gobetti, 17/19",
+    { id: "p1", name: "Presidio di Borgo",    addr: "Viale della Resistenza, angolo Via Gobetti, 17/19",
       nums: [{ n: "055 8451531", l: "Fisso" }, { n: "329 6507721", l: "Cell." }] },
-    { name: "Presidio di Dicomano", addr: "Piazza della Repubblica, 1",
+    { id: "p2", name: "Presidio di Dicomano", addr: "Piazza della Repubblica, 1",
       nums: [{ n: "055 6939345", l: "Fisso" }, { n: "055 6939346", l: "Fisso" }, { n: "329 6507725", l: "Cell." }] },
-    { name: "Presidio di Firenzuola", addr: "Via Riobarondoli, 16",
+    { id: "p3", name: "Presidio di Firenzuola", addr: "Via Riobarondoli, 16",
       nums: [{ n: "055 6939981", l: "Fisso" }, { n: "329 6507723", l: "Cell." }] },
-    { name: "Presidio di Marradi",  addr: "Via D. Campana, 12/A",
+    { id: "p4", name: "Presidio di Marradi",  addr: "Via D. Campana, 12/A",
       nums: [{ n: "055 6939423", l: "Fisso" }, { n: "329 6507722", l: "Cell." }] },
-    { name: "Presidio di Palazzuolo", addr: "Via dell'Abete, 2",
+    { id: "p5", name: "Presidio di Palazzuolo", addr: "Via dell'Abete, 2",
       nums: [{ n: "055 6930897", l: "Fisso" }, { n: "055 6930898", l: "Fisso" }, { n: "055 6930895", l: "Fisso" }, { n: "329 6507660", l: "Cell." }] },
-    { name: "Presidio di Scarperia", addr: "Via Lippi, 3/A",
+    { id: "p6", name: "Presidio di Scarperia", addr: "Via Lippi, 3/A",
       nums: [{ n: "055 6939171", l: "Fisso" }, { n: "055 6939172", l: "Fisso" }, { n: "329 6507720", l: "Cell." }] },
-    { name: "Presidio di San Piero", addr: "Via dei Giardini, 6",
+    { id: "p7", name: "Presidio di San Piero", addr: "Via dei Giardini, 6",
       nums: [{ n: "055 6930445", l: "Fisso" }, { n: "320 7982557", l: "Cell." }] },
-    { name: "Presidio di Vicchio",  addr: "Largo Don E. Corsinovi, 1",
+    { id: "p8", name: "Presidio di Vicchio",  addr: "Largo Don E. Corsinovi, 1",
       nums: [{ n: "055 6939498", l: "Fisso" }, { n: "320 4315116", l: "Cell." }] },
-    { name: "Presidio di Londa",    addr: "Via Falcone, 9",
+    { id: "p9", name: "Presidio di Londa",    addr: "Via Falcone, 9",
       nums: [{ n: "055 8351556", l: "Fisso" }] },
-    { name: "Presidio San Godenzo", addr: "Piazza del Municipio, 1",
+    { id: "p10", name: "Presidio San Godenzo", addr: "Piazza del Municipio, 1",
       nums: [{ n: "055 8374197", l: "Fisso" }] },
-    { name: "Villa Ersilia",        addr: "",
+    { id: "p11", name: "Villa Ersilia",        addr: "",
       nums: [{ n: "320 4374583", l: "Cell." }] }
   ]
 };
@@ -292,23 +309,27 @@ const ICON_STAR  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.
 
 /* ---------- modello: tutte le voci con un id stabile ---------- */
 const ITEMS = [];
-DATA.emergenza.forEach((x, i) => ITEMS.push({ id: "e" + i, sec: "emergenza", name: x.name, sub: "", nums: x.nums }));
-DATA.presidi.forEach((x, i)   => ITEMS.push({ id: "p" + i, sec: "presidi",   name: x.name, sub: x.addr, nums: x.nums }));
+DATA.emergenza.forEach((x) => ITEMS.push({ id: x.id, sec: "emergenza", name: x.name, sub: "", nums: x.nums }));
+DATA.presidi.forEach((x)   => ITEMS.push({ id: x.id, sec: "presidi",   name: x.name, sub: x.addr, nums: x.nums }));
 /* Gli interni si chiamano dall'esterno con il prefisso fisso 055 845 + le ultime 4 cifre
    (es. 51389 -> 055 8451389). Se il prefisso cambia, modificalo qui. */
 const INTERNI_PREFIX = "055845";
-DATA.interni.forEach((x, i) => {
+DATA.interni.forEach((x) => {
   const full = INTERNI_PREFIX + x.ext.slice(1);                 // 0558451389
   const shown = full.slice(0, 3) + " " + full.slice(3);         // 055 8451389
-  ITEMS.push({ id: "i" + i, sec: "interni", name: x.name, ext: x.ext, nums: [{ n: shown, l: "Fisso" }] });
+  ITEMS.push({ id: x.id, sec: "interni", name: x.name, ext: x.ext, nums: [{ n: shown, l: "Fisso" }] });
 });
 
-/* Ordine alfabetico (italiano) in ogni sezione. Gli id sopra restano legati alla posizione
-   nell'elenco DATA, così i Preferiti già salvati sui telefoni non cambiano contatto.
-   => i contatti NUOVI vanno aggiunti in fondo all'elenco della loro sezione in DATA.
+/* Ordine alfabetico (italiano) in ogni sezione. Ogni voce ha un "id" fisso scritto nei dati:
+   i Preferiti salvati sui telefoni si riferiscono a quell'id, non alla posizione.
+   => per un contatto NUOVO scrivi un id mai usato prima (es. "e18"); non riusare mai l'id di una voce
+      eliminata, e non cambiare l'id di una voce esistente. Si può inserire ovunque nell'elenco.
    Per i presidi si ordina sul nome del luogo, senza "Presidio di / Presidio". */
 const sortKey = (it) => (it.sec === "presidi" ? it.name.replace(/^Presidio( di)?\s+/i, "") : it.name);
 ITEMS.sort((a, b) => sortKey(a).localeCompare(sortKey(b), "it", { sensitivity: "base", numeric: true }));
+
+{ const seen = new Set();
+  ITEMS.forEach((it) => { if (!it.id || seen.has(it.id)) console.error("ID mancante o duplicato:", it.name); seen.add(it.id); }); }
 
 let favs = new Set(store.get("favs", []));
 let tab = store.get("tab", "emergenza");
@@ -442,7 +463,7 @@ document.getElementById("clear").addEventListener("click", () => { qEl.value = "
 })();
 
 /* ---------- versione e credits ---------- */
-const APP_VERSION = "1.10";
+const APP_VERSION = "1.11";
 const APP_DATE = "18 dicembre 2026";
 document.getElementById("credits").innerHTML =
   `<div><strong>Numeri Emergenza Mugello</strong> · versione ${esc(APP_VERSION)} · ${esc(APP_DATE)}</div>` +
